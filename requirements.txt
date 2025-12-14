@@ -1,0 +1,31 @@
+# 核心框架
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-openai>=0.0.5
+langchain-classic>=0.1.0
+langchain-chroma>=0.1.0
+langchain-huggingface>=0.0.1
+transformers>=4.30.0
+torch>=2.0.0
+
+# API 和模型
+openai>=1.0.0
+dashscope>=1.10.0
+tavily-python>=0.3.0
+langsmith>=0.1.0
+
+# 向量数据库
+chromadb>=0.4.0
+redis>=5.0.0
+faiss-cpu>=1.7.4
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+
+# 其他工具
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pymysql>=1.1.0
+

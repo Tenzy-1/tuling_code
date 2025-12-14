@@ -1,0 +1,112 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 环境变量
+.env
+*.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 模型文件（大文件，不应提交到Git）
+**/model/
+**/models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.pb
+*.onnx
+
+# 数据集和缓存
+**/data/
+**/dataset/
+*.arrow
+*.parquet
+*.cache
+llama_cache
+docstore.json
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+
+# 向量数据库
+pipeline_storage/
+pipline_storage/
+
+# 日志文件
+*.log
+*.logs
+
+# 临时文件
+*.tmp
+*.temp
+~$*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 大文件（图片、PDF等，根据需要调整）
+# *.jpg
+# *.jpeg
+# *.png
+# *.pdf
+# 如果图片和PDF也需要排除，取消上面的注释
+
+# 其他
+*.zip
+*.tar
+*.gz
+*.rar
+
+# ========== 敏感信息文件 ==========
+# API Token 和密钥文件
+**/HugToken.txt
+**/*token*.txt
+**/*Token*.txt
+**/*TOKEN*.txt
+
+# Cookies 和认证信息
+**/1688_cookies.json
+**/*cookies*.json
+**/*Cookies*.json
+**/*COOKIES*.json
+
+# 密钥和凭证文件
+**/*secret*.json
+**/*Secret*.json
+**/*SECRET*.json
+**/*credential*.json
+**/*Credential*.json
+**/*CREDENTIAL*.json
+secrets.json
+credentials.json
+config.json
+
+# 记忆和会话文件（可能包含个人信息）
+**/memory.json
+**/*memory*.json
+**/*Memory*.json
+**/*MEMORY*.json
+
+# 其他敏感配置文件
+*.key
+*.pem
+*.p12
+*.pfx
+

@@ -1,0 +1,6 @@
+
+LangChain:
+    1. 模型
+    2.数据检索
+
+Runnable：是LangChain的核心组件之一，有了Runnable可以是心啊chain式调用

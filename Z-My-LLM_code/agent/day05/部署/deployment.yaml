@@ -1,0 +1,23 @@
+name: QuickStart
+
+control-plane:
+  port: 8000
+
+default-service: echo_workflow
+
+services:
+  echo_workflow:
+    name: Echo Workflow
+    # 我们告诉llamaDeploy在哪里查找我们的工作流
+    source:
+      # 在本例中，我们指示llamaDeploy查找本地文件系统
+      type: local
+      # 相对于此部署文件查找代码的路径，这里假定与配置文件相同的目录中有一个src文件夹，其中包含我们之前创建的workflow.py文件
+      name: ./src
+    # 这里假设文件workflow.py包含一个名为“echo_workflow”的变量，其中包含我们的工作流实例
+    path: src/12-workflow:echo_workflow
+
+# 终端访问路径：
+# 1.先在本地启动一个api服务：python -m llama_deploy.apiserver
+# 2.工作流部署：llamactl deploy deployment.yaml
+# 3.调用工作流：llamactl run --deployment QuickStart --arg message "Hello, tenzy！！！"

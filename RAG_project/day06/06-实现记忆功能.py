@@ -37,7 +37,7 @@ store = {}
 #     第三个窗口对话:{ai:xxx,user:xxx, ai:xxx, user:xxx}
 #  }
 def get_session_history(session_id):
-    if session_id not in store:
+    if session_id not in store: # 下断点调试
         store[session_id] = ChatMessageHistory()
     return store[session_id]
 
@@ -53,7 +53,6 @@ def save_memory(filepath, session_id):
     # 写入JSON文件（UTF-8编码）
     with open(filepath, "w", encoding='utf-8') as f:
         json.dump(dicts, f, ensure_ascii=False)
-
 
 def load_memory(filepath, session_id):
     """从文件加载历史记录到指定会话
@@ -87,7 +86,7 @@ if __name__ == '__main__':
 
     session_id = 'aaaaa'
     # print(legacy_predict("你好", session_id))
-    # print(legacy_predict("你是谁,我是柏汌", session_id))
+    # print(legacy_predict("你是谁,我是Tenzy", session_id))
     # save_memory("memory.json", session_id)
 
     load_memory("memory.json", session_id)

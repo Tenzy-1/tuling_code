@@ -15,12 +15,12 @@ from langchain_core.documents import Document
 load_dotenv()
 
 # 本地embedding模型地址
-embedding_model_path = r'D:\LLM\Local_model\BAAI\bge-large-zh-v1___5'
+embedding_model_path = r'D:\tuling\llm\bge-large-zh-v1___5\BAAI\bge-large-zh-v1___5'
 
 url = "https://news.pku.edu.cn/mtbdnew/15ac0b3e79244efa88b03a570cbcbcaa.htm"
 # 初始化文档加载器列表（加载多个文本文件）
 loaders = [
-    UnstructuredWordDocumentLoader("人事管理流程.docx"),
+    UnstructuredWordDocumentLoader("D:\\tuling\\code\\tuling_code\\RAG_project\\day08\\人事管理流程.docx"),
     WebBaseLoader(url)
 ]
 
@@ -33,7 +33,6 @@ for loader in loaders:
 # 初始化递归文本分割器（设置块大小和重叠）
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1024, chunk_overlap=100)
 docs = text_splitter.split_documents(docs)
-
 
 # 摘要分割之后的内容
 llm = ChatOpenAI(

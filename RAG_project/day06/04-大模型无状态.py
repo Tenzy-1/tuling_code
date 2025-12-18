@@ -2,7 +2,9 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 import os
 load_dotenv()
-
+"""
+    大模型本身并没有记忆
+"""
 llm = ChatOpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"),
                  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
                  model_name="qwen-plus")

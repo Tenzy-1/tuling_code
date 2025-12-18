@@ -1,4 +1,4 @@
-from langchain_classic.agents import create_openai_functions_agent, AgentExecutor
+from langchain.agents import create_openai_functions_agent, AgentExecutor
 from langchain_community.tools.tavily_search import TavilySearchResults
 # MessagesPlaceholder  用于占位符
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
@@ -61,6 +61,7 @@ prompt = ChatPromptTemplate.from_messages([
     # 用户输入变量
     ("user", "{input}"),
     # 关键点：添加代理中间步骤占位符   提供给agent模型用于存储中间步骤和结果
+    # 占位符就是提供给公库额外插入的数据
     MessagesPlaceholder(variable_name="agent_scratchpad")
 ])
 

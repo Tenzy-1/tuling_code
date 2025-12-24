@@ -32,6 +32,7 @@ text_splitter = RecursiveCharacterTextSplitter(
     length_function=len
 )
 
+# 数据清洗
 documents = text_splitter.create_documents([page.page_content.replace("\n","").replace(" ","") for page in pages if pages])
 print(documents)
 print("-----"*35)

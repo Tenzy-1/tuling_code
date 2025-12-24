@@ -1,4 +1,3 @@
-
 from langchain_community.document_loaders import WebBaseLoader
 import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -17,9 +16,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-
-
 # 自定义 MySQL Store
+# 我们使用langchain创建内存存储继承的是BaseStore 所以MySQLStore也要继承当前的BaseStore类
 class MySQLStore(BaseStore):
     def __init__(self, host, user, password, database):
         self.connection = pymysql.connect(
@@ -27,10 +25,11 @@ class MySQLStore(BaseStore):
             user=user,
             password=password,
             database=database,
-            cursorclass=pymysql.cursors.DictCursor
+            cursorclass=pymysql.cursors.DictCursor # 游标返回字典格式
         )
         self._create_table()
 
+    # 创建表
     def _create_table(self):
         with self.connection.cursor() as cursor:
             cursor.execute("""
@@ -42,6 +41,7 @@ class MySQLStore(BaseStore):
             """)
             self.connection.commit()
 
+    # 批量设置键值对
     def mset(self, key_value_pairs):
         with self.connection.cursor() as cursor:
             for key, doc in key_value_pairs:
@@ -53,6 +53,7 @@ class MySQLStore(BaseStore):
                 """, (key, doc.page_content, metadata, doc.page_content, metadata))
             self.connection.commit()
 
+    
     def mget(self, keys):
         with self.connection.cursor() as cursor:
             if not keys:
@@ -100,12 +101,12 @@ child_splitter = RecursiveCharacterTextSplitter(chunk_size=400)
 # 初始化嵌入模型
 embeddings_model = HuggingFaceEmbeddings(model_name=embedding_model_path)
 
-
 # 创建向量数据库对象
 vectorstore = Chroma(collection_name="split_parents", embedding_function=embeddings_model)
 
 # 初始化内存字节存储（用于存储原始文档）
 # store = InMemoryByteStore()
+
 # 创建 MySQL 存储对象
 store = MySQLStore(
     host=os.getenv("DB_HOST", "localhost"),
@@ -113,8 +114,6 @@ store = MySQLStore(
     password=os.getenv("DB_PASSWORD", ""),
     database=os.getenv("DB_NAME", "langchain_db")
 )
-
-
 
 # 创建父文档检索器
 retriever = ParentDocumentRetriever(

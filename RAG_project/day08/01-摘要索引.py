@@ -29,6 +29,7 @@ loaders = [
 docs = []
 for loader in loaders:
     docs.extend(loader.load())
+
 # print(docs)
 # 初始化递归文本分割器（设置块大小和重叠）
 text_splitter = RecursiveCharacterTextSplitter(chunk_size=1024, chunk_overlap=100)
@@ -53,10 +54,11 @@ chain = (
 summaries = chain.batch(docs, {"max_concurrency": 5})
 # print(summaries)
 
-# 初始化嵌入模型（用于文本向量化）
+# 初始化嵌入模型（用于摘要向量化）
 embeddings_model = HuggingFaceEmbeddings(
     model_name=embedding_model_path
 )
+
 # 初始化Chroma实例（用于存储摘要向量）
 vectorstore = Chroma(
     collection_name="summaries",
@@ -69,16 +71,17 @@ byte_store = InMemoryByteStore()
 id_key = "doc_id"
 # 多用检索器  在两个数据库当中   源数据当中 存一个id数据
 retriever = MultiVectorRetriever(
-    # 存摘要之后的内容
+    # 存摘要之后的内容（向量数据库）
     vectorstore=vectorstore,
-    # 存源文档
+    # 存源文档（内存数据库）
     byte_store=byte_store,
+    # 多用检索器会通过当前的key值将当前的摘要数据和源文档关联起来
     id_key=id_key
 )
 
+# 检索过程
 # 给每个文档生成id
 doc_ids = [str(uuid.uuid4()) for i in docs]
-
 
 # 创建摘要文档列表（包含元数据） metadata可以用来关联原始文档和摘要文档会自动找到匹配关系
 summary_docs = [
@@ -107,13 +110,11 @@ original_doc = retriever.docstore.mget([matched_id])
 print("-------------对应的原始文档--------------")
 print(original_doc)
 
-
-
 prompt = ChatPromptTemplate.from_template("根据下面的文档回答问题:\n\n{doc}\n\n问题: {question}")
 # 生成问题回答链
 chain = RunnableMap({
     # retriever.get_relevant_documents(x["question"])  得到的什么数据
-    "doc": lambda x: retriever.invoke(x["question"]),
+    "doc": lambda x: retriever.invoke(x["question"]), # 获取的是源文档
     "question": lambda x: x["question"]
 }) | prompt | llm | StrOutputParser()
 
@@ -122,7 +123,6 @@ query = "病假的请假流程?"
 answer = chain.invoke({"question": query})
 print("-------------回答--------------")
 print(answer)
-
 
 retrieved_docs = retriever.invoke(query)
 print("-------------检索到的文档--------------")

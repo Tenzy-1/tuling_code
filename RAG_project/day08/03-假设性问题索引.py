@@ -1,5 +1,3 @@
-
-
 from typing import List
 from langchain.storage import InMemoryByteStore
 from langchain_chroma import Chroma
@@ -20,8 +18,6 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
-
-
 
 
 # 本地embedding模型地址
